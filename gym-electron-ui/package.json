@@ -1,0 +1,32 @@
+{
+  "name": "gym-manager",
+  "version": "1.0.0",
+  "description": "Gym management desktop app with Electron + Express + SQLite",
+  "main": "electron-main.js",
+  "scripts": {
+    "start": "electron .",
+    "migrate": "node app/migrate.js",
+    "dist": "electron-builder --win"
+  },
+  "build": {
+    "appId": "com.gym.manager",
+    "productName": "Gym Manager",
+    "files": [
+      "app/**",
+      "electron-main.js",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis"
+    }
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "sqlite3": "^5.1.6",
+    "body-parser": "^1.20.2"
+  },
+  "devDependencies": {
+    "electron": "^26.0.0",
+    "electron-builder": "^24.6.0"
+  }
+}
